@@ -1,0 +1,4 @@
+node_modules/
+artist-qr-output/
+coverage/
+.DS_Store

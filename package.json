@@ -1,0 +1,33 @@
+{
+  "name": "artist-qr",
+  "version": "1.0.0",
+  "description": "Generate premium branded QR codes with logo-safe center gaps.",
+  "main": "src/generator.js",
+  "bin": {
+    "artist-qr": "src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "qr",
+    "qrcode",
+    "branding",
+    "svg",
+    "png"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thinhngotony/artist-qr.git"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.3"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0"
+  }
+}
