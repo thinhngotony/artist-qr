@@ -1,0 +1,228 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "4365ae220d4a59cf4e6d1f260c7bb636ad5e1fde",
+  "generatedAt": "2026-08-27T16:02:39.547Z",
+  "files": {
+    ".commandcode/taste/taste.md": {
+      "filePath": ".commandcode/taste/taste.md",
+      "contentHash": "5771fc47d73b702895cb7def50125d7c72f6b73e8a49f45604dd03098057f230",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    ".npmignore": {
+      "filePath": ".npmignore",
+      "contentHash": "b1b3c4f8a579f81b7a1869f85e3d52eb99fa7465ead6d86cefebd41307b653c2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "c9d80f59ba87cb2b3dc486628f6a39ce431b49cfb840bf71e9bfc95aecb107be",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 96,
+      "hasStructuralAnalysis": true
+    },
+    "package.json": {
+      "filePath": "package.json",
+      "contentHash": "973cb162a8c30143df45340b6e6e3255762aa972efe10090f922ba67702fc279",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "src/cli.js": {
+      "filePath": "src/cli.js",
+      "contentHash": "b65ddd7c5e0a08fd3a4d0b534f3f7a1abd08f7fc8096503f0c8a5939958d441e",
+      "functions": [
+        {
+          "name": "usage",
+          "params": [],
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "parseArgs",
+          "params": [
+            "argv"
+          ],
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 76,
+      "hasStructuralAnalysis": true
+    },
+    "src/generator.js": {
+      "filePath": "src/generator.js",
+      "contentHash": "90242f62ed368470d8a07eaf303ffd34dad1c514a07a9c66a93735cf7b885f7b",
+      "functions": [
+        {
+          "name": "assertNonEmpty",
+          "params": [
+            "value",
+            "name"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "assertFilePath",
+          "params": [
+            "value",
+            "name"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "assertUrl",
+          "params": [
+            "link"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "getSvgContent",
+          "params": [
+            "svg"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "getModuleCount",
+          "params": [
+            "svg"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "buildLogoSafeBase",
+          "params": [
+            "standardSvg",
+            "centerGapModules"
+          ],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "escapeXml",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "deriveBrandName",
+          "params": [
+            "link"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "getMimeType",
+          "params": [
+            "filePath"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "buildFinalSvg",
+          "params": [],
+          "exported": false,
+          "lineCount": 46
+        },
+        {
+          "name": "decodePngBuffer",
+          "params": [
+            "buffer"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "decodePng",
+          "params": [
+            "filePath"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "decodeSvg",
+          "params": [
+            "svg"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "generate",
+          "params": [],
+          "exported": false,
+          "lineCount": 88
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 254,
+      "hasStructuralAnalysis": true
+    },
+    "test/e2e.test.js": {
+      "filePath": "test/e2e.test.js",
+      "contentHash": "4aac9206f30053b2bc94c8761024b5b20b9ea3d0328f3a65644cdf933017213a",
+      "functions": [
+        {
+          "name": "makeFixture",
+          "params": [
+            "name",
+            "color"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "decode",
+          "params": [
+            "file"
+          ],
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 78,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

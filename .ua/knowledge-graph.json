@@ -1,0 +1,535 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "artist-qr",
+    "languages": [
+      "javascript",
+      "json",
+      "markdown",
+      "unknown"
+    ],
+    "frameworks": [],
+    "description": "Generate premium branded QR codes with logo-safe center gaps.",
+    "analyzedAt": "2026-08-27T16:01:39.213Z",
+    "gitCommitHash": "4365ae220d4a59cf4e6d1f260c7bb636ad5e1fde"
+  },
+  "nodes": [
+    {
+      "id": "file:src/cli.js",
+      "type": "file",
+      "name": "cli.js",
+      "filePath": "src/cli.js",
+      "summary": "Provides the command-line entry point, parsing user flags before invoking the branded QR generator and reporting generated artifacts or validation errors.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "argument-parsing",
+        "qr-code",
+        "tested"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Node.js executable using a shebang and CommonJS module loading."
+    },
+    {
+      "id": "function:src/cli.js:usage",
+      "type": "function",
+      "name": "usage",
+      "filePath": "src/cli.js",
+      "lineRange": [
+        5,
+        25
+      ],
+      "summary": "Returns the command help text describing required image inputs, output settings, branding options, and QR sizing controls.",
+      "tags": [
+        "cli",
+        "documentation",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/cli.js:parseArgs",
+      "type": "function",
+      "name": "parseArgs",
+      "filePath": "src/cli.js",
+      "lineRange": [
+        27,
+        47
+      ],
+      "summary": "Parses long-form command-line flags into an options object and rejects positional arguments or flags without values.",
+      "tags": [
+        "argument-parsing",
+        "validation",
+        "cli"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/cli.js:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "src/cli.js",
+      "lineRange": [
+        49,
+        70
+      ],
+      "summary": "Maps parsed CLI values into generator options, awaits QR asset generation, and prints the validated link and every output path.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "orchestration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/generator.js",
+      "type": "file",
+      "name": "generator.js",
+      "filePath": "src/generator.js",
+      "summary": "Implements the core branded QR pipeline: validates inputs, creates a logo-safe matrix and premium SVG composition, renders PNG variants, verifies each artifact remains scannable, and writes the selected outputs.",
+      "tags": [
+        "service",
+        "qr-code",
+        "image-processing",
+        "validation",
+        "serialization",
+        "tested"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Uses an asynchronous CommonJS pipeline with parallel file I/O and iterative decode validation of generated image candidates."
+    },
+    {
+      "id": "function:src/generator.js:assertUrl",
+      "type": "function",
+      "name": "assertUrl",
+      "filePath": "src/generator.js",
+      "lineRange": [
+        26,
+        37
+      ],
+      "summary": "Validates that the QR payload is a non-empty, syntactically valid HTTP or HTTPS URL.",
+      "tags": [
+        "validation",
+        "url",
+        "guard"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/generator.js:buildLogoSafeBase",
+      "type": "function",
+      "name": "buildLogoSafeBase",
+      "filePath": "src/generator.js",
+      "lineRange": [
+        51,
+        66
+      ],
+      "summary": "Rebuilds a generated QR SVG around its matrix path and masks a centered module square so a logo can be placed without obscuring data modules.",
+      "tags": [
+        "qr-code",
+        "svg",
+        "image-processing",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/generator.js:deriveBrandName",
+      "type": "function",
+      "name": "deriveBrandName",
+      "filePath": "src/generator.js",
+      "lineRange": [
+        78,
+        82
+      ],
+      "summary": "Derives an uppercase badge name from the first meaningful hostname label in the target URL.",
+      "tags": [
+        "utility",
+        "branding",
+        "url"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/generator.js:getMimeType",
+      "type": "function",
+      "name": "getMimeType",
+      "filePath": "src/generator.js",
+      "lineRange": [
+        84,
+        94
+      ],
+      "summary": "Maps supported image filename extensions to MIME types for embedding background and logo data in SVG markup.",
+      "tags": [
+        "utility",
+        "serialization",
+        "image-processing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/generator.js:buildFinalSvg",
+      "type": "function",
+      "name": "buildFinalSvg",
+      "filePath": "src/generator.js",
+      "lineRange": [
+        96,
+        141
+      ],
+      "summary": "Composes the final accessible branded SVG by sizing the QR panel and center logo, embedding image data, and rendering brand and optional tagline text.",
+      "tags": [
+        "serialization",
+        "svg",
+        "branding",
+        "image-processing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/generator.js:generate",
+      "type": "function",
+      "name": "generate",
+      "filePath": "src/generator.js",
+      "lineRange": [
+        159,
+        246
+      ],
+      "summary": "Runs the complete generation workflow, validating and normalizing options, trying center-gap sizes until SVG and PNG variants all decode correctly, then persisting the successful assets and returning their paths and configuration.",
+      "tags": [
+        "service",
+        "qr-code",
+        "image-processing",
+        "validation",
+        "orchestration"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:test/e2e.test.js",
+      "type": "file",
+      "name": "e2e.test.js",
+      "filePath": "test/e2e.test.js",
+      "summary": "Exercises both the generator API and command-line executable end to end, creating temporary image inputs and confirming every produced QR artifact exists, preserves branding, and decodes to the requested URL.",
+      "tags": [
+        "test",
+        "end-to-end",
+        "qr-code",
+        "cli",
+        "validation"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses the built-in Node.js test runner with generated Sharp fixtures and independent jsQR decoding."
+    },
+    {
+      "id": "function:test/e2e.test.js:makeFixture",
+      "type": "function",
+      "name": "makeFixture",
+      "filePath": "test/e2e.test.js",
+      "lineRange": [
+        17,
+        28
+      ],
+      "summary": "Creates an isolated temporary directory containing deterministic background and logo PNG inputs for end-to-end scenarios.",
+      "tags": [
+        "test",
+        "fixture",
+        "image-processing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.commandcode/taste/taste.md",
+      "type": "document",
+      "name": "taste.md",
+      "filePath": ".commandcode/taste/taste.md",
+      "summary": "Repository-local preference notes covering evidence-based debugging, reviewable source fixes, deployment safety, verification, cleanup, and operational documentation practices.",
+      "tags": [
+        "documentation",
+        "workflow-preferences",
+        "deployment-safety",
+        "verification"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.npmignore",
+      "type": "file",
+      "name": ".npmignore",
+      "filePath": ".npmignore",
+      "summary": "Excludes PNG and SVG assets beneath example directories from the published npm package.",
+      "tags": [
+        "configuration",
+        "package-publishing",
+        "asset-exclusion",
+        "npm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Project guide covering installation, CLI and library usage, generation options, output artifacts, end-to-end testing, and safety guarantees for branded QR codes.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "usage-guide",
+        "qr-generation",
+        "safety"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Defines the artist-qr npm package, exposes the generator library and CLI entry points, wires the Node.js test runner, and declares QR generation, image rendering, and decoding dependencies.",
+      "tags": [
+        "configuration",
+        "npm-package",
+        "build-system",
+        "entry-point",
+        "dependencies"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/cli.js",
+      "target": "function:src/cli.js:usage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/cli.js",
+      "target": "function:src/cli.js:parseArgs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/cli.js",
+      "target": "function:src/cli.js:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/generator.js",
+      "target": "function:src/generator.js:assertUrl",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/generator.js",
+      "target": "function:src/generator.js:buildLogoSafeBase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/generator.js",
+      "target": "function:src/generator.js:deriveBrandName",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/generator.js",
+      "target": "function:src/generator.js:getMimeType",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/generator.js",
+      "target": "function:src/generator.js:buildFinalSvg",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/generator.js",
+      "target": "function:src/generator.js:generate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:test/e2e.test.js",
+      "target": "function:test/e2e.test.js:makeFixture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/generator.js",
+      "target": "function:src/generator.js:buildLogoSafeBase",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/generator.js",
+      "target": "function:src/generator.js:deriveBrandName",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/generator.js",
+      "target": "function:src/generator.js:generate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/cli.js",
+      "target": "file:src/generator.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:test/e2e.test.js",
+      "target": "file:src/generator.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/cli.js:main",
+      "target": "function:src/generator.js:generate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/generator.js",
+      "target": "file:test/e2e.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/cli.js",
+      "target": "file:test/e2e.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:package.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:.npmignore",
+      "target": "config:package.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:cli-interface",
+      "name": "CLI Interface",
+      "description": "The packaged artist-qr command parses invocation options and delegates branded QR creation to the reusable generator.",
+      "nodeIds": [
+        "file:src/cli.js"
+      ]
+    },
+    {
+      "id": "layer:qr-generation-core",
+      "name": "QR Generation Core",
+      "description": "The reusable library entry point validates inputs, composes branded QR assets, renders output variants, and verifies scannability.",
+      "nodeIds": [
+        "file:src/generator.js"
+      ]
+    },
+    {
+      "id": "layer:end-to-end-verification",
+      "name": "End-to-End Verification",
+      "description": "The Node.js end-to-end scenario exercises both public entry points and validates the generated branded QR artifacts.",
+      "nodeIds": [
+        "file:test/e2e.test.js"
+      ]
+    },
+    {
+      "id": "layer:project-support",
+      "name": "Project Support",
+      "description": "Package metadata, publication exclusions, usage documentation, and repository-local engineering guidance support distribution and maintenance.",
+      "nodeIds": [
+        "config:package.json",
+        "document:README.md",
+        "file:.npmignore",
+        "document:.commandcode/taste/taste.md"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Project Overview",
+      "description": "Start with the README to understand how artist-qr turns a link, background image, and logo into branded SVG and lossless PNG assets. It also explains the central safety contract: preserve QR structure, validate every logo-safe and rendered result locally, and still perform a physical-device scan before production use.",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Package Entry Surfaces",
+      "description": "package.json defines the two public routes into the project: the artist-qr executable resolves to src/cli.js, while library consumers load src/generator.js. It also ties those surfaces to the QR and image dependencies and the Node.js end-to-end test command, giving the map for the next stops.",
+      "nodeIds": [
+        "config:package.json",
+        "file:src/cli.js",
+        "file:src/generator.js"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Command-Line Flow",
+      "description": "Follow the topology traversal from src/cli.js, where user flags are parsed and normalized before the CLI delegates work to the generator. This thin orchestration layer then reports the validated link and generated artifact paths, so errors remain attached to the user-facing command.",
+      "nodeIds": [
+        "file:src/cli.js",
+        "file:src/generator.js"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Safe Generation Pipeline",
+      "description": "At the next traversal depth, src/generator.js is the high fan-out core: it validates inputs, creates the standard and logo-safe QR bases, composes the branded SVG, and renders PNG variants. The pipeline tries safe center-gap sizes and only writes outputs once every candidate decodes to the requested URL, making scannability an end-to-end invariant rather than a styling assumption.",
+      "nodeIds": [
+        "file:src/generator.js"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "End-to-End Verification",
+      "description": "test/e2e.test.js closes the runtime path by exercising both the library API and packaged CLI against generated image fixtures. It verifies that every expected artifact exists, retains the centered branding treatment, and independently decodes to the requested HTTPS links, covering both production-to-test relationships.",
+      "nodeIds": [
+        "file:src/cli.js",
+        "file:src/generator.js",
+        "file:test/e2e.test.js"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Publishing and Maintenance",
+      "description": "Finish with the files that keep the package shippable and maintainable: package.json declares distribution metadata and dependencies, while .npmignore keeps example image artifacts out of the published npm package. The repository taste guide adds expectations for evidence-based fixes, safe deployment, verification, cleanup, and operational documentation around future changes.",
+      "nodeIds": [
+        "config:package.json",
+        "file:.npmignore",
+        "document:.commandcode/taste/taste.md"
+      ]
+    }
+  ]
+}

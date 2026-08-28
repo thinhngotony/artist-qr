@@ -1,0 +1,71 @@
+{
+  "name": "artist-qr",
+  "description": "Generate premium branded QR codes with logo-safe center gaps.",
+  "languages": [
+    "javascript",
+    "json",
+    "markdown",
+    "unknown"
+  ],
+  "frameworks": [],
+  "files": [
+    {
+      "path": ".commandcode/taste/taste.md",
+      "language": "markdown",
+      "sizeLines": 12,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".npmignore",
+      "language": "unknown",
+      "sizeLines": 2,
+      "fileCategory": "code"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 95,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "sizeLines": 33,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/cli.js",
+      "language": "javascript",
+      "sizeLines": 75,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/generator.js",
+      "language": "javascript",
+      "sizeLines": 253,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/e2e.test.js",
+      "language": "javascript",
+      "sizeLines": 77,
+      "fileCategory": "code"
+    }
+  ],
+  "totalFiles": 7,
+  "filteredByIgnore": 2,
+  "estimatedComplexity": "small",
+  "importMap": {
+    ".commandcode/taste/taste.md": [],
+    ".npmignore": [],
+    "README.md": [],
+    "package.json": [],
+    "src/cli.js": [
+      "src/generator.js"
+    ],
+    "src/generator.js": [],
+    "test/e2e.test.js": [
+      "src/generator.js"
+    ]
+  }
+}
